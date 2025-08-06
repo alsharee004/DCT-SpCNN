@@ -30,14 +30,14 @@ y_train = tf.keras.utils.to_categorical(y_train, 10)
 y_test = tf.keras.utils.to_categorical(y_test, 10)
 
 # Set the parameters
-NumIteration = 2001 # Increased for better training
+NumIteration = 2001 
 EvalFreq = 2000
 BatchLength = 64
 Size = [28, 28, 1]
 input_size = [28, 28]
 num_channels = 1
 LearningRate = 1e-4
-num_kernels = [1, 4, 16]  # Modified for better performance
+num_kernels = [1, 4, 16]  
 NumClasses = 10
 kernel_size = [5, 5]
 stride = [2, 2]
@@ -90,7 +90,6 @@ def dct_relu(x, threshold=0.1):
     return mask * x 
 
 def convolution_in_dct_domain(dct_input, out_channels, layer_idx):
-    """VGG-style convolution operation in DCT domain"""
     in_shape = dct_input.get_shape().as_list()
     track_memory_access(in_shape, 'read')
     
@@ -100,7 +99,7 @@ def convolution_in_dct_domain(dct_input, out_channels, layer_idx):
     bias = tf.get_variable('Bias', [out_channels], dtype=tf.float32)
     track_memory_access([out_channels], 'read')
     
-    # VGG-style spectral pooling - more aggressive pooling for deeper layers
+    #spectral pooling - more aggressive pooling for deeper layers
     if layer_idx < 2:  # First two layers keep more frequencies
         keep_ratio = 0.85
     else:  # Later layers can afford more aggressive pooling
@@ -417,7 +416,7 @@ def dct_relu(x, threshold=0.1):
     return mask * x 
 
 def convolution_in_dct_domain(dct_input, out_channels, layer_idx):
-    """VGG-style convolution operation in DCT domain"""
+    """convolution operation in DCT domain"""
     in_shape = dct_input.get_shape().as_list()
     track_memory_access(in_shape, 'read')
     
@@ -427,7 +426,7 @@ def convolution_in_dct_domain(dct_input, out_channels, layer_idx):
     bias = tf.get_variable('Bias', [out_channels], dtype=tf.float32)
     track_memory_access([out_channels], 'read')
     
-    # VGG-style spectral pooling - more aggressive pooling for deeper layers
+    # spectral pooling - more aggressive pooling for deeper layers
     if layer_idx < 2:  # First two layers keep more frequencies
         keep_ratio = 0.85
     else:  # Later layers can afford more aggressive pooling
